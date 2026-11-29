@@ -158,8 +158,28 @@
       <section class="deployment-section page-wrap" id="deployments" aria-labelledby="deployments-title">
         <div class="section-kicker"><span>05 — THE NEXT FRONTIER</span><span class="kicker-line"></span><span>MODEL DEPLOYMENTS</span></div>
         <div class="deployment-panel">
-          <div class="deployment-copy"><p class="mono-label"><span class="pulse-dot"></span> A PLACE FOR FUTURE BUILDS</p><h2 id="deployments-title">Model deployments.<br><em>Coming soon.</em></h2><p>This space is ready for interactive demos as I learn to train, document and deploy models. Nothing is live here yet.</p></div>
-          <div class="deployment-spec" aria-label="Planned deployment details"><div><span>01</span><strong>Model &amp; documentation</strong><i>↗</i></div><div><span>02</span><strong>Interactive input / output</strong><i>↗</i></div><div><span>03</span><strong>Code &amp; model links</strong><i>↗</i></div><div class="spec-status"><span class="status-dot"></span><span>STATUS</span><strong>PREPARING THE GROUNDWORK</strong></div></div>
+          <div class="deployment-copy"><p class="mono-label"><span class="pulse-dot"></span> A PLACE FOR FUTURE BUILDS</p><h2 id="deployments-title"><button class="cyl-toggle" type="button" aria-expanded="false" aria-controls="cyl-carousel-stage"><span>Model deployments.</span><em>Coming soon.</em><span class="cyl-toggle-mark" aria-hidden="true">＋</span></button></h2><p>This space is ready for interactive demos as I learn to train, document and deploy models. Nothing is live here yet.</p></div>
+          <div class="deployment-spec cyl-carousel" aria-label="Planned deployment details" data-cyl-expanded="false" data-cyl-view="carousel">
+            <div class="cyl-stage" id="cyl-carousel-stage">
+              <div class="cyl-viewport" role="region" aria-label="Planned model deployment features" tabindex="0">
+                <div class="cyl-cylinder">
+                  <button class="cyl-card" type="button" data-cyl-index="0" aria-controls="cyl-carousel-detail" aria-expanded="false"><span>01</span><strong>Model &amp; documentation</strong><i aria-hidden="true">↗</i></button>
+                  <button class="cyl-card" type="button" data-cyl-index="1" aria-controls="cyl-carousel-detail" aria-expanded="false"><span>02</span><strong>Interactive input / output</strong><i aria-hidden="true">↗</i></button>
+                  <button class="cyl-card" type="button" data-cyl-index="2" aria-controls="cyl-carousel-detail" aria-expanded="false"><span>03</span><strong>Code &amp; model links</strong><i aria-hidden="true">↗</i></button>
+                </div>
+              </div>
+              <div class="cyl-controls" aria-label="Carousel controls">
+                <button class="cyl-control" type="button" data-cyl-action="previous" aria-label="Previous deployment feature">←</button>
+                <span class="cyl-control-hint">DRAG OR USE ARROWS</span>
+                <button class="cyl-control" type="button" data-cyl-action="next" aria-label="Next deployment feature">→</button>
+              </div>
+              <div class="cyl-detail" id="cyl-carousel-detail" role="region" aria-live="polite" hidden>
+                <button class="cyl-back" type="button" data-cyl-action="close">← Back to carousel</button>
+                <div class="cyl-detail-content"></div>
+              </div>
+            </div>
+            <div class="spec-status"><span class="status-dot"></span><span>STATUS</span><strong>PREPARING THE GROUNDWORK</strong></div>
+          </div>
           <div class="deployment-orbit" aria-hidden="true"><span></span><i></i><b>ML</b></div>
         </div>
       </section>
