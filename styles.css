@@ -761,3 +761,257 @@ html:not(.js) .deployment-section .cyl-toggle { cursor: default; }
   .deployment-section .cyl-cylinder { position: relative; top: auto; left: auto; width: max-content !important; height: 100%; display: flex; align-items: center; gap: 14px; padding-inline: 16px; transform: none !important; transform-style: flat; }
   .deployment-section .cyl-card { position: relative; top: auto; left: auto; width: min(76vw, 260px); height: 184px; flex: 0 0 min(76vw, 260px); transform: none !important; backface-visibility: visible; scroll-snap-align: center; }
 }
+
+/* Connect carousel: all rules stay scoped to section 06. */
+#connect .cyl-connect-toggle {
+  position: relative;
+  display: inline-flex;
+  align-items: baseline;
+  padding: 0 42px 0 0;
+  border: 0;
+  color: inherit;
+  background: transparent;
+  font: inherit;
+  letter-spacing: inherit;
+  line-height: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+#connect .cyl-connect-toggle:focus-visible { outline: 1px solid #F25C43; outline-offset: 7px; }
+#connect .cyl-connect-toggle-mark {
+  position: absolute;
+  right: 0;
+  bottom: .14em;
+  width: 25px;
+  height: 25px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  color: #F25C43;
+  font-family: var(--sans);
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1;
+  transition: transform .35s ease, border-color var(--theme-transition), color var(--theme-transition);
+}
+#connect .cyl-connect-toggle[aria-expanded="true"] .cyl-connect-toggle-mark { transform: rotate(45deg); border-color: #F25C43; }
+#connect .cyl-connect-carousel { position: relative; }
+#connect .cyl-connect-stage-wrap { max-height: none; overflow: visible; }
+#connect .cyl-connect-stage { position: relative; }
+#connect .cyl-connect-viewport {
+  position: relative;
+  height: 205px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  border: 1px solid var(--border-card);
+  background: radial-gradient(ellipse at center, rgba(242, 92, 67, .055), transparent 68%);
+  perspective: none;
+  scrollbar-color: #F25C43 transparent;
+  scrollbar-width: thin;
+  scroll-snap-type: x mandatory;
+  touch-action: pan-x pan-y;
+}
+#connect .cyl-connect-cylinder {
+  position: relative;
+  top: auto;
+  left: auto;
+  width: max-content;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 20px;
+  transform: none;
+}
+#connect .cyl-connect-card {
+  position: relative;
+  top: auto;
+  left: auto;
+  width: min(76vw, 280px);
+  min-height: 160px;
+  height: 160px;
+  flex: 0 0 min(76vw, 280px);
+  transform: none;
+  backface-visibility: visible;
+  scroll-snap-align: center;
+}
+#connect .cyl-connect-controls { display: none; }
+
+#connect .cyl-connect-enhanced .cyl-connect-stage-wrap {
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-10px);
+  transition: max-height .58s cubic-bezier(.2, .7, .25, 1), opacity .34s ease, transform .48s cubic-bezier(.2, .7, .25, 1), visibility 0s linear .58s;
+}
+#connect .cyl-connect-enhanced .cyl-connect-stage-wrap[data-cyl-connect-expanded="true"] {
+  max-height: 510px;
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  transition-delay: 0s;
+}
+#connect .cyl-connect-enhanced .cyl-connect-stage { padding: 11px 0 0; }
+#connect .cyl-connect-enhanced .cyl-connect-viewport {
+  height: 350px;
+  overflow: hidden;
+  border-color: var(--border-card);
+  background: radial-gradient(ellipse at center, rgba(242, 92, 67, .075), transparent 62%);
+  perspective: 1150px;
+  scrollbar-width: none;
+  scroll-snap-type: none;
+  touch-action: pan-y;
+  cursor: ew-resize;
+}
+#connect .cyl-connect-enhanced .cyl-connect-viewport::-webkit-scrollbar { display: none; }
+#connect .cyl-connect-enhanced .cyl-connect-viewport::before,
+#connect .cyl-connect-enhanced .cyl-connect-viewport::after {
+  position: absolute;
+  z-index: 0;
+  left: 50%;
+  width: min(520px, 78%);
+  height: 28px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  content: "";
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+#connect .cyl-connect-enhanced .cyl-connect-viewport::before { top: 38px; border-bottom-color: transparent; opacity: .52; }
+#connect .cyl-connect-enhanced .cyl-connect-viewport::after { bottom: 38px; border-top-color: transparent; opacity: .42; }
+#connect .cyl-connect-enhanced .cyl-connect-viewport.cyl-connect-dragging { cursor: grabbing; }
+#connect .cyl-connect-enhanced:not(.cyl-connect-fallback) .cyl-connect-cylinder {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 260px;
+  height: 190px;
+  display: block;
+  padding: 0;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+#connect .cyl-connect-enhanced:not(.cyl-connect-fallback) .cyl-connect-card {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 260px;
+  min-height: 160px;
+  height: 160px;
+  transform: translate(-50%, -50%) rotateY(var(--cyl-connect-angle, 0deg)) translateZ(var(--cyl-connect-radius, 220px));
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  transition: background-color var(--theme-transition), color var(--theme-transition), border-color var(--theme-transition), box-shadow .34s ease;
+  will-change: transform;
+}
+#connect .cyl-connect-enhanced:not(.cyl-connect-fallback) .cyl-connect-card:hover,
+#connect .cyl-connect-enhanced:not(.cyl-connect-fallback) .cyl-connect-card:focus-visible,
+#connect .cyl-connect-enhanced:not(.cyl-connect-fallback) .cyl-connect-card:active { transform: translate(-50%, -50%) rotateY(var(--cyl-connect-angle, 0deg)) translateZ(var(--cyl-connect-radius, 220px)); }
+#connect .cyl-connect-enhanced .cyl-connect-card.scroll-pop { animation: none; }
+#connect .cyl-connect-controls {
+  min-height: 54px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 19px;
+}
+#connect .cyl-connect-control {
+  width: 31px;
+  height: 31px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  color: var(--navy);
+  background: transparent;
+  font: 16px/1 var(--sans);
+  cursor: pointer;
+}
+#connect .cyl-connect-control:hover,
+#connect .cyl-connect-control:focus-visible { color: var(--cream); border-color: #F25C43; background: #F25C43; outline: none; }
+#connect .cyl-connect-control-hint { color: var(--ink-soft); font: 7px/1.4 var(--mono); letter-spacing: .1em; }
+#connect .cyl-connect-fallback .cyl-connect-viewport { height: 220px; overflow-x: auto; overflow-y: hidden; perspective: none; scroll-snap-type: x mandatory; touch-action: pan-x pan-y; }
+#connect .cyl-connect-fallback .cyl-connect-cylinder {
+  position: relative;
+  top: auto;
+  left: auto;
+  width: max-content !important;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 20px;
+  transform: none !important;
+  transform-style: flat;
+  will-change: auto;
+}
+#connect .cyl-connect-fallback .cyl-connect-card {
+  position: relative;
+  top: auto;
+  left: auto;
+  width: min(76vw, 280px);
+  min-height: 160px;
+  height: 160px;
+  flex: 0 0 min(76vw, 280px);
+  transform: none !important;
+  backface-visibility: visible;
+  scroll-snap-align: center;
+  will-change: auto;
+}
+#connect .cyl-connect-fallback .cyl-connect-card:hover,
+#connect .cyl-connect-fallback .cyl-connect-card:focus-visible { transform: translateY(-3px) scale(1.02) !important; }
+#connect .cyl-connect-fallback .cyl-connect-controls { min-height: 48px; }
+#connect .cyl-connect-fallback .cyl-connect-viewport.cyl-connect-dragging { cursor: grabbing; }
+
+@media (max-width: 768px), (prefers-reduced-motion: reduce) {
+  #connect .cyl-connect-enhanced:not(.cyl-connect-fallback) .cyl-connect-stage-wrap[data-cyl-connect-expanded="true"] { max-height: 340px; }
+  #connect .cyl-connect-enhanced .cyl-connect-viewport { height: 220px; overflow-x: auto; overflow-y: hidden; perspective: none; scroll-snap-type: x mandatory; touch-action: pan-x pan-y; }
+  #connect .cyl-connect-enhanced .cyl-connect-cylinder {
+    position: relative;
+    top: auto;
+    left: auto;
+    width: max-content !important;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 20px;
+    transform: none !important;
+    transform-style: flat;
+    will-change: auto;
+  }
+  #connect .cyl-connect-enhanced .cyl-connect-card {
+    position: relative;
+    top: auto;
+    left: auto;
+    width: min(76vw, 280px);
+    min-height: 160px;
+    height: 160px;
+    flex: 0 0 min(76vw, 280px);
+    transform: none !important;
+    backface-visibility: visible;
+    scroll-snap-align: center;
+    will-change: auto;
+  }
+  #connect .cyl-connect-enhanced .cyl-connect-card:hover,
+  #connect .cyl-connect-enhanced .cyl-connect-card:focus-visible { transform: translateY(-3px) scale(1.02) !important; }
+  #connect .cyl-connect-enhanced .cyl-connect-controls { min-height: 48px; }
+  #connect .cyl-connect-enhanced .cyl-connect-viewport::before,
+  #connect .cyl-connect-enhanced .cyl-connect-viewport::after { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #connect .cyl-connect-enhanced .cyl-connect-stage-wrap { transition: none; transform: none; }
+  #connect .cyl-connect-enhanced .cyl-connect-control,
+  #connect .cyl-connect-enhanced .cyl-connect-card,
+  #connect .cyl-connect-enhanced .cyl-connect-toggle-mark { transition: none; }
+  #connect .cyl-connect-enhanced .cyl-connect-viewport { scroll-behavior: auto; }
+}
+
+#connect .cyl-connect-toggle em { color: #F25C43; }
+#connect .cyl-connect-toggle:hover, #connect .cyl-connect-toggle:active { transform: none; filter: none; }
+#connect .cyl-connect-card .connect-arrow { color: #F25C43; }

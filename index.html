@@ -187,25 +187,38 @@
       <section class="connect-section page-wrap" id="connect" aria-labelledby="connect-title">
         <div class="section-kicker"><span>06 — CONNECT</span><span class="kicker-line"></span><span>FIND ME AROUND THE WEB</span></div>
         <div class="connect-heading">
-          <h2 class="section-title" id="connect-title">Find me <em>elsewhere.</em></h2>
+          <h2 class="section-title" id="connect-title"><button class="cyl-connect-toggle" type="button" aria-expanded="false" aria-controls="cyl-connect-stage"><span>Find me</span> <em>elsewhere.</em><span class="cyl-connect-toggle-mark" aria-hidden="true">＋</span></button></h2>
           <p>Follow along, explore what I’m building, or send me a message.</p>
         </div>
-        <div class="connect-grid">
-          <a class="connect-card" href="https://github.com/hammad-naeem1" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
+        <div class="cyl-connect-carousel">
+          <div class="cyl-connect-stage-wrap" data-cyl-connect-expanded="false">
+            <div class="cyl-connect-stage" id="cyl-connect-stage">
+              <div class="cyl-connect-viewport" role="region" aria-label="Other places to find Hammad" aria-describedby="cyl-connect-hint" tabindex="0">
+                <div class="cyl-connect-cylinder">
+          <a class="connect-card cyl-connect-card" data-cyl-connect-index="0" href="https://github.com/hammad-naeem1" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
             <span class="connect-index">01 / CODE</span><span class="connect-name"><svg class="social-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.387-1.333-1.756-1.333-1.756-1.09-.745.083-.729.083-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12c0-6.627-5.373-12-12-12z"></path></svg><span>GitHub</span></span><span class="connect-detail">Projects, experiments &amp; code</span><span class="connect-arrow" aria-hidden="true">↗</span>
           </a>
-          <a class="connect-card" href="https://www.linkedin.com/in/hammad-naeem1/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">
+          <a class="connect-card cyl-connect-card" data-cyl-connect-index="1" href="https://www.linkedin.com/in/hammad-naeem1/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">
             <span class="connect-index">02 / NETWORK</span><span class="connect-name"><svg class="social-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.35V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.26 2.37 4.26 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0Z"></path></svg><span>LinkedIn</span></span><span class="connect-detail">Professional updates</span><span class="connect-arrow" aria-hidden="true">↗</span>
           </a>
-          <a class="connect-card" href="https://huggingface.co/codehammad" target="_blank" rel="noopener noreferrer" aria-label="Hugging Face" title="Hugging Face">
+          <a class="connect-card cyl-connect-card" data-cyl-connect-index="2" href="https://huggingface.co/codehammad" target="_blank" rel="noopener noreferrer" aria-label="Hugging Face" title="Hugging Face">
             <span class="connect-index">03 / MODELS</span><span class="connect-name"><svg class="social-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 2.25c-4.96 0-8.72 3.54-8.72 8.73v2.57c0 4.94 3.49 8.2 8.72 8.2s8.72-3.26 8.72-8.2v-2.57c0-5.19-3.76-8.73-8.72-8.73ZM8.2 11.1a1.42 1.42 0 1 1 0 2.84 1.42 1.42 0 0 1 0-2.84Zm7.6 0a1.42 1.42 0 1 1 0 2.84 1.42 1.42 0 0 1 0-2.84Zm1.03 5.34a5.56 5.56 0 0 1-9.66 0 .85.85 0 0 1 1.47-.85 3.86 3.86 0 0 0 6.72 0 .85.85 0 1 1 1.47.85Z"></path></svg><span>Hugging Face</span></span><span class="connect-detail">Models and AI experiments</span><span class="connect-arrow" aria-hidden="true">↗</span>
           </a>
-          <a class="connect-card" href="mailto:hammadconnect1@gmail.com" aria-label="Gmail" title="Gmail">
+          <a class="connect-card cyl-connect-card" data-cyl-connect-index="3" href="mailto:hammadconnect1@gmail.com" aria-label="Gmail" title="Gmail">
             <span class="connect-index">04 / EMAIL</span><span class="connect-name"><svg class="social-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 6.5 12 13l9-6.5"></path><path d="M4 5h16a1 1 0 0 1 1 1v12H3V6a1 1 0 0 1 1-1Z"></path><path d="m3.5 6 8.5 6.2L20.5 6"></path></svg><span>Gmail</span></span><span class="connect-detail">hammadconnect1@gmail.com</span><span class="connect-arrow" aria-hidden="true">↗</span>
           </a>
-          <a class="connect-card" href="https://www.instagram.com/hammad_naeeem?dmpr=MTJ2d3V3aGNlMXlweQ==" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram">
+          <a class="connect-card cyl-connect-card" data-cyl-connect-index="4" href="https://www.instagram.com/hammad_naeeem?dmpr=MTJ2d3V3aGNlMXlweQ==" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram">
             <span class="connect-index">05 / SOCIAL</span><span class="connect-name"><svg class="social-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="18" cy="6" r=".75" fill="currentColor" stroke="none"></circle></svg><span>Instagram</span></span><span class="connect-detail">A little more from day to day</span><span class="connect-arrow" aria-hidden="true">↗</span>
           </a>
+                </div>
+              </div>
+              <div class="cyl-connect-controls" role="group" aria-label="Connect carousel controls">
+                <button class="cyl-connect-control" type="button" data-cyl-connect-action="previous" aria-label="Previous connect link">←</button>
+                <span class="cyl-connect-control-hint" id="cyl-connect-hint">DRAG OR USE ARROWS</span>
+                <button class="cyl-connect-control" type="button" data-cyl-connect-action="next" aria-label="Next connect link">→</button>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
