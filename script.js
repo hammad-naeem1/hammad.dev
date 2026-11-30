@@ -247,7 +247,8 @@ document.addEventListener("click", (event) => {
   const cylConnectViewport = cylConnectSection.querySelector(".cyl-connect-viewport");
   const cylConnectCylinder = cylConnectSection.querySelector(".cyl-connect-cylinder");
   const cylConnectCards = [...cylConnectSection.querySelectorAll(".cyl-connect-card")];
-  const cylConnectLayoutQuery = window.matchMedia("(max-width: 768px), (prefers-reduced-motion: reduce)");
+  const cylConnectLayoutQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const cylConnectMobileQuery = window.matchMedia("(max-width: 768px)");
   const cylConnectMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
 
   if (!cylConnectCarousel || !cylConnectStageWrap || !cylConnectStage || !cylConnectViewport || !cylConnectCylinder || !cylConnectCards.length) return;
@@ -291,8 +292,29 @@ document.addEventListener("click", (event) => {
 
   const cylConnectRender = () => {
     if (cylConnectFallback) return;
-    const cylConnectWidth = Math.min(280, Math.max(220, cylConnectViewport.clientWidth * 0.42));
+    const cylConnectIsMobile = cylConnectMobileQuery.matches;
+    const cylConnectWidth = cylConnectIsMobile
+      ? Math.min(280, Math.max(180, cylConnectViewport.clientWidth * 0.78))
+      : Math.min(280, Math.max(220, cylConnectViewport.clientWidth * 0.42));
     const cylConnectRadius = cylConnectWidth / (2 * Math.tan(Math.PI / cylConnectCards.length));
+    if (cylConnectIsMobile) {
+      const cylConnectHeight = cylConnectWidth * (160 / 260);
+      cylConnectViewport.style.height = `${cylConnectHeight + Math.max(78, cylConnectWidth * 0.35)}px`;
+      cylConnectViewport.style.perspective = `${cylConnectWidth * (1150 / 260)}px`;
+      cylConnectCylinder.style.height = `${cylConnectWidth * (190 / 260)}px`;
+      cylConnectCards.forEach((cylConnectCard) => {
+        cylConnectCard.style.height = `${cylConnectHeight}px`;
+        cylConnectCard.style.minHeight = `${cylConnectHeight}px`;
+      });
+    } else {
+      cylConnectViewport.style.removeProperty("height");
+      cylConnectViewport.style.removeProperty("perspective");
+      cylConnectCylinder.style.removeProperty("height");
+      cylConnectCards.forEach((cylConnectCard) => {
+        cylConnectCard.style.removeProperty("height");
+        cylConnectCard.style.removeProperty("min-height");
+      });
+    }
     cylConnectCylinder.style.width = `${cylConnectWidth}px`;
     cylConnectCylinder.style.transform = `translate(-50%, -50%) rotateY(${cylConnectCurrentAngle}deg)`;
     cylConnectCards.forEach((cylConnectCard, cylConnectIndex) => {
@@ -349,7 +371,8 @@ document.addEventListener("click", (event) => {
   const cylConnectPointerMove = (cylConnectEvent) => {
     if (cylConnectPointerId !== cylConnectEvent.pointerId) return;
     const cylConnectDeltaFromStart = cylConnectEvent.clientX - cylConnectPointerStartX;
-    if (!cylConnectPointerMoved && Math.abs(cylConnectDeltaFromStart) >= 6) {
+    const cylConnectDragThreshold = cylConnectMobileQuery.matches ? 8 : 6;
+    if (!cylConnectPointerMoved && Math.abs(cylConnectDeltaFromStart) >= cylConnectDragThreshold) {
       cylConnectPointerMoved = true;
       cylConnectViewport.classList.add("cyl-connect-dragging");
     }
@@ -383,7 +406,8 @@ document.addEventListener("click", (event) => {
   };
 
   const cylConnectPointerDown = (cylConnectEvent) => {
-    if (cylConnectFallback || (cylConnectEvent.pointerType === "mouse" && cylConnectEvent.button !== 0)) return;
+    if (cylConnectFallback || (cylConnectMobileQuery.matches && (cylConnectPointerId !== null || cylConnectEvent.isPrimary === false)) || (cylConnectEvent.pointerType === "mouse" && cylConnectEvent.button !== 0)) return;
+    if (cylConnectMobileQuery.matches) cylConnectSuppressClickUntil = 0;
     cylConnectPointerId = cylConnectEvent.pointerId;
     cylConnectPointerStartX = cylConnectEvent.clientX;
     cylConnectPointerLastX = cylConnectEvent.clientX;
@@ -512,6 +536,9 @@ document.addEventListener("click", (event) => {
     cylConnectSetFallback();
     if (cylConnectActive && !cylConnectFallback) cylConnectRender();
   };
+  const cylConnectMobileChange = () => {
+    if (cylConnectActive && !cylConnectFallback) cylConnectRender();
+  };
   const cylConnectIntersectionObserver = "IntersectionObserver" in window ? new IntersectionObserver((cylConnectEntries) => {
     cylConnectEntries.forEach((cylConnectEntry) => {
       if (cylConnectEntry.target !== cylConnectStageWrap) return;
@@ -534,6 +561,8 @@ document.addEventListener("click", (event) => {
     cylConnectCarousel.removeEventListener("click", cylConnectClick);
     if (cylConnectLayoutQuery.removeEventListener) cylConnectLayoutQuery.removeEventListener("change", cylConnectMediaChange);
     else cylConnectLayoutQuery.removeListener(cylConnectMediaChange);
+    if (cylConnectMobileQuery.removeEventListener) cylConnectMobileQuery.removeEventListener("change", cylConnectMobileChange);
+    else cylConnectMobileQuery.removeListener(cylConnectMobileChange);
   };
 
   cylConnectCarousel.classList.add("cyl-connect-enhanced");
@@ -550,6 +579,8 @@ document.addEventListener("click", (event) => {
   }
   if (cylConnectLayoutQuery.addEventListener) cylConnectLayoutQuery.addEventListener("change", cylConnectMediaChange);
   else cylConnectLayoutQuery.addListener(cylConnectMediaChange);
+  if (cylConnectMobileQuery.addEventListener) cylConnectMobileQuery.addEventListener("change", cylConnectMobileChange);
+  else cylConnectMobileQuery.addListener(cylConnectMobileChange);
   if ("MutationObserver" in window) {
     cylConnectMutationObserver = new MutationObserver(() => {
       if (!cylConnectSection.isConnected) cylConnectTeardown();

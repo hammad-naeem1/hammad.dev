@@ -663,40 +663,11 @@ a:active:not(.skip-link), button:active:not(.theme-toggle) { transform: scale(.9
 #connect .cyl-connect-fallback .cyl-connect-controls { min-height: 48px; }
 #connect .cyl-connect-fallback .cyl-connect-viewport.cyl-connect-dragging { cursor: grabbing; }
 
-@media (max-width: 768px), (prefers-reduced-motion: reduce) {
-  #connect .cyl-connect-enhanced .cyl-connect-viewport { height: 220px; overflow-x: auto; overflow-y: hidden; perspective: none; scroll-snap-type: x mandatory; touch-action: pan-x pan-y; }
-  #connect .cyl-connect-enhanced .cyl-connect-cylinder {
-    position: relative;
-    top: auto;
-    left: auto;
-    width: max-content !important;
-    height: 100%;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 10px 20px;
-    transform: none !important;
-    transform-style: flat;
-    will-change: auto;
-  }
-  #connect .cyl-connect-enhanced .cyl-connect-card {
-    position: relative;
-    top: auto;
-    left: auto;
-    width: min(76vw, 280px);
-    min-height: 160px;
-    height: 160px;
-    flex: 0 0 min(76vw, 280px);
-    transform: none !important;
-    backface-visibility: visible;
-    scroll-snap-align: center;
-    will-change: auto;
-  }
-  #connect .cyl-connect-enhanced .cyl-connect-card:hover,
-  #connect .cyl-connect-enhanced .cyl-connect-card:focus-visible { transform: translateY(-3px) scale(1.02) !important; }
-  #connect .cyl-connect-enhanced .cyl-connect-controls { min-height: 48px; }
-  #connect .cyl-connect-enhanced .cyl-connect-viewport::before,
-  #connect .cyl-connect-enhanced .cyl-connect-viewport::after { display: none; }
+@media (max-width: 768px) {
+  #connect .cyl-connect-enhanced:not(.cyl-connect-fallback) .cyl-connect-viewport,
+  #connect .cyl-connect-enhanced:not(.cyl-connect-fallback) .cyl-connect-cylinder { touch-action: pan-y; }
+  #connect .cyl-connect-enhanced .cyl-connect-controls { min-height: 58px; gap: 16px; }
+  #connect .cyl-connect-enhanced .cyl-connect-control { width: 44px; height: 44px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
