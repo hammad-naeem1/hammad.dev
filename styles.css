@@ -276,7 +276,7 @@ button { transition: background-color var(--theme-transition), color var(--theme
 .connect-section { padding-block: 0 112px; }
 .connect-section .section-kicker { margin-bottom: 43px; }
 .connect-heading { margin-bottom: 35px; display: flex; align-items: flex-end; justify-content: space-between; gap: 30px; }
-.connect-heading .section-title { font-size: clamp(45px, 5.4vw, 72px); }
+.connect-heading .section-title { font-size: clamp(48px, 6vw, 81px); }
 .connect-heading .section-title em { color: var(--coral); }
 .connect-heading > p { max-width: 300px; margin: 0 0 7px; color: var(--ink-soft); font-size: 12px; line-height: 1.7; }
 .connect-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
@@ -289,6 +289,16 @@ button { transition: background-color var(--theme-transition), color var(--theme
 .connect-detail { margin-top: 6px; color: var(--ink-soft); font-size: 9px; line-height: 1.5; }
 .connect-card:hover .connect-detail, .connect-card:focus-visible .connect-detail { color: var(--on-strong-68); }
 .connect-arrow { position: absolute; right: 18px; bottom: 17px; color: var(--coral); font-size: 14px; }
+
+.colophon-section { padding-block: 96px 104px; border-top: 1px solid var(--line); color: var(--navy); background: var(--page-bg); }
+.colophon-section .section-kicker { margin-bottom: 42px; }
+.colophon-section .kicker-line { background: #F25C43; }
+.colophon-grid { display: grid; grid-template-columns: .9fr 1.1fr; align-items: start; gap: 10%; }
+.colophon-grid .section-title em { color: #F25C43; }
+.colophon-copy { max-width: 620px; padding-top: 8px; }
+.colophon-copy p { margin: 0; color: var(--text-body); font-size: 13px; line-height: 1.8; }
+.colophon-copy p + p { margin-top: 17px; }
+.colophon-copy .colophon-lead { color: var(--navy); font-family: var(--serif); font-size: 21px; line-height: 1.45; letter-spacing: -.025em; }
 
 .contact-section { color: var(--cream); background: var(--coral); }
 .contact-inner { position: relative; min-height: 350px; padding-block: 66px; display: grid; grid-template-columns: 1fr auto; align-content: center; align-items: center; gap: 15px 8%; }
@@ -455,13 +465,18 @@ a:active:not(.skip-link), button:active:not(.theme-toggle) { transform: scale(.9
   .connect-section { padding-bottom: 78px; }
   .connect-section .section-kicker { margin-bottom: 34px; }
   .connect-heading { align-items: flex-start; flex-direction: column; gap: 14px; margin-bottom: 27px; }
-  .connect-heading .section-title { font-size: clamp(45px, 11vw, 65px); }
+  .connect-heading .section-title { font-size: clamp(48px, 12vw, 70px); }
   .connect-heading > p { max-width: 340px; margin: 0; font-size: 11px; }
   .connect-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
   .connect-card { min-height: 140px; padding: 16px; }
   .connect-name { margin-top: 17px; font-size: 21px; }
   .connect-detail { max-width: calc(100% - 12px); font-size: 8px; }
   .connect-arrow { right: 14px; bottom: 14px; }
+  .colophon-section { padding-block: 77px; }
+  .colophon-section .section-kicker { margin-bottom: 34px; }
+  .colophon-grid { grid-template-columns: 1fr; gap: 22px; }
+  .colophon-copy { padding-top: 0; }
+  .colophon-copy .colophon-lead { font-size: 20px; }
   .contact-inner { min-height: 0; padding-block: 60px; grid-template-columns: 1fr; gap: 23px; }
   .contact-inner h2 { font-size: clamp(47px, 11vw, 67px); }
   .contact-button { width: 164px; }
